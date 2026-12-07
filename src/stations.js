@@ -40,7 +40,7 @@
     ov.querySelector('.ov-close').onclick = () => close();
     ov.querySelector('.ov-bg').onclick = () => close();
   }
-  function open(id, o = {}) {
+  async function open(id, o = {}) {
     ensureShell();
     opts = o;
     const st = LIST.find((s) => s.id === id);
@@ -54,6 +54,10 @@
     body.innerHTML = '';
     ov.dataset.station = id;
     ov.classList.add('open');
+    try {
+      if (window.Photos) await window.Photos.load();
+    } catch {}
+    if (current !== st) return;
     cleanup = BUILD[id](body, st) || null;
     body.scrollTop = 0;
   }
@@ -761,10 +765,10 @@
         bg = Photos.css(c.photo, 200, 292, fit);
       zone.innerHTML = `
         <div class="pc" id="pc" role="button" tabindex="-1" aria-label="翻转小卡" aria-pressed="false"><div class="pc-tilt"><div class="pc-inner">
-          <div class="pc-face pc-front"><div class="ph"></div><span class="no">No.${escapeText(c.no)}</span><span class="nm">${escapeText(NAME)}</span><div class="holo"></div></div>
+          <div class="pc-face pc-front"><div class="ph"></div><span class="no">No.${escapeText(c.no)}</span><div class="holo"></div></div>
           <div class="pc-face pc-back"><div class="script">${escapeText(C.cafe)}</div><p>${escapeText(c.text)}</p></div>
         </div></div></div>
-        <button class="sleeve" id="sl" aria-label="撕开第 ${idx + 1} 张小卡的卡套"><span class="tear"></span><span class="lbl"><span class="big-script">${escapeText(NAME)}</span><span class="sleeve-no">christmas benefit · No.${escapeText(c.no)}</span></span></button>`;
+        <button class="sleeve" id="sl" aria-label="撕开第 ${idx + 1} 张小卡的卡套"><span class="tear"></span><span class="lbl"><span class="big-script">XMAS</span><span class="sleeve-no">christmas benefit · No.${escapeText(c.no)}</span></span></button>`;
       const pc = $(zone, '#pc'),
         sl = $(zone, '#sl'),
         inner = $(pc, '.pc-inner');
@@ -1094,7 +1098,7 @@
   // film · pull the roll out of the canister, one memory per frame
   // =================================================================
   const CANISTER = `<svg viewBox="0 0 92 150"><rect x="30" y="2" width="32" height="14" rx="3" fill="#3c5a49"/><rect x="8" y="14" width="76" height="122" rx="12" fill="#b3232f" stroke="#22362c" stroke-width="3"/>
-    <rect x="8" y="40" width="76" height="70" fill="#22362c"/><text x="46" y="70" text-anchor="middle" font-family="Princess Sofia, cursive" font-size="22" fill="#fff8ea">${escapeText(NAME)}</text><text x="46" y="94" text-anchor="middle" font-family="Georgia" font-size="13" fill="#b3232f">200 · 36</text>
+    <rect x="8" y="40" width="76" height="70" fill="#22362c"/><text x="46" y="70" text-anchor="middle" font-family="Princess Sofia, cursive" font-size="22" fill="#fff8ea">XMAS</text><text x="46" y="94" text-anchor="middle" font-family="Georgia" font-size="13" fill="#b3232f">200 · 36</text>
     <rect x="8" y="132" width="76" height="12" rx="4" fill="#3c5a49"/><rect x="80" y="58" width="12" height="40" rx="3" fill="#2a2422"/></svg>`;
   BUILD.film = (el) => {
     const F = C.film.frames,

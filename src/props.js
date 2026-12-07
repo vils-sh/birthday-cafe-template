@@ -647,7 +647,7 @@ export function photoZone(p, root, name) {
   [
     ['MERRY', '#1c1c1c'],
     ['C  MAS', p.accent],
-    [name.toUpperCase(), '#1c1c1c'],
+    ['XMAS', '#1c1c1c'],
   ].forEach(([t, c], i) => {
     lgx.fillStyle = c;
     lgx.fillText(t, 256, 92 + i * 112, 468);

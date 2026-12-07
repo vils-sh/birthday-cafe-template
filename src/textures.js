@@ -343,7 +343,7 @@ export function banner(p, name, date) {
   g.fillStyle = p.accent;
   g.font = `140px ${SCRIPT}`;
   g.textAlign = 'center';
-  g.fillText(`Merry Christmas ${name}`, 760, 200, 780);
+  g.fillText('Merry Christmas', 760, 200, 780);
   g.font = `600 34px ${CN}`;
   g.fillStyle = p.accentDeep;
   g.fillText(`${date}  ·  ${CT().cafe.toUpperCase()}  ·  圣诞快乐`, 760, 290, 780);

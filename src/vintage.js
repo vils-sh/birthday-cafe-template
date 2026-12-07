@@ -463,7 +463,7 @@ export function alarmClock(p, parent, x, y, z, ry = 0) {
   face.add(
     mesh(
       new THREE.CircleGeometry(r * 0.86, 40),
-      std(0xffffff, { map: clockFace(p, 256, true, window.CONTENT.name.toUpperCase()), roughness: 0.5 }),
+      std(0xffffff, { map: clockFace(p, 256, true, 'XMAS'), roughness: 0.5 }),
       0,
       0,
       0.0232,

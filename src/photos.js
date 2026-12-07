@@ -8,25 +8,45 @@
     f: ['#e5f4ef', '#e8d8c6'],
   };
 
+  let loading = null;
+
+  function loadSlot(key, src) {
+    return new Promise((resolve) => {
+      let attempt = 0;
+      function tryLoad() {
+        const im = new Image();
+        if ('decoding' in im) im.decoding = 'async';
+        im.onload = () => {
+          imgs[key] = im;
+          resolve();
+        };
+        im.onerror = () => {
+          attempt += 1;
+          if (attempt <= 2) {
+            // Retry with a cache-busting query: iOS Safari can cache a failed load.
+            setTimeout(tryLoad, 500 * attempt);
+          } else {
+            console.warn('photo missing', src);
+            resolve();
+          }
+        };
+        im.src = attempt === 0 ? src : src + (src.includes('?') ? '&' : '?') + 'retry=' + attempt;
+      }
+      tryLoad();
+    });
+  }
+
+  // Resolves once every not-yet-loaded photo has been attempted; later calls
+  // retry the slots that are still missing instead of redoing the whole set.
   function load() {
+    if (loading) return loading;
     const jobs = Object.entries(C.photos)
-      .filter(([, v]) => v.src)
-      .map(
-        ([k, { src }]) =>
-          new Promise((res) => {
-            const im = new Image();
-            im.onload = () => {
-              imgs[k] = im;
-              res();
-            };
-            im.onerror = () => {
-              console.warn('photo missing', src);
-              res();
-            };
-            im.src = src;
-          }),
-      );
-    return Promise.all(jobs);
+      .filter(([k, v]) => v && v.src && !imgs[k])
+      .map(([k, { src }]) => loadSlot(k, src));
+    loading = Promise.all(jobs).then(() => {
+      loading = null;
+    });
+    return loading;
   }
 
   function placeholder(g, w, h, slot) {
