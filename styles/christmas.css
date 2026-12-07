@@ -1,0 +1,119 @@
+/* 圣诞主题：松绿墙面、奶油白、浆果红与暖金色灯光。
+   这一层只负责界面（标签、面板、飘雪、顶部彩灯），房间本身由 src/palette.js 的 christmas 配色决定。 */
+
+:root {
+  --aqua: #e6c377;
+  --aqua-deep: #caa04b;
+  --aqua-core: #fff6e2;
+  --ink: #22362c;
+  --ink-soft: #5d7568;
+  --glass: rgba(255, 244, 220, 0.55);
+}
+
+body.stage {
+  background: #15302a;
+}
+
+/* 顶部一串暖色彩灯：金、红、奶油各自闪烁 */
+body.stage::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 52px;
+  z-index: 36;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 14px 20px, rgba(255, 214, 138, 0.95) 0 3px, transparent 4px),
+    radial-gradient(circle at 48px 30px, rgba(190, 44, 56, 0.9) 0 3px, transparent 4px),
+    radial-gradient(circle at 84px 16px, rgba(255, 246, 226, 0.92) 0 3px, transparent 4px),
+    linear-gradient(180deg, rgba(10, 24, 18, 0.62), rgba(10, 24, 18, 0) 60%);
+  background-size:
+    100px 52px,
+    100px 52px,
+    100px 52px,
+    100% 52px;
+  background-repeat: repeat-x, repeat-x, repeat-x, no-repeat;
+  filter: drop-shadow(0 0 7px rgba(255, 196, 92, 0.5));
+  opacity: 0.9;
+}
+
+/* 暖色光晕，把薄荷色的雾气换成壁炉边的暖光 */
+.haze {
+  background:
+    radial-gradient(ellipse at 50% 26%, rgba(255, 224, 168, 0.18), rgba(255, 224, 168, 0) 62%),
+    linear-gradient(180deg, rgba(255, 214, 150, 0.07), rgba(21, 48, 42, 0.28));
+}
+
+/* 飘雪画布：位于 3D 场景之上、标签与面板之下 */
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* 标签与按钮换成奶油纸牌的感觉 */
+.tag {
+  background: linear-gradient(180deg, rgba(255, 246, 226, 0.9), rgba(230, 195, 119, 0.55));
+  box-shadow:
+    0 0 8px rgba(230, 195, 119, 0.9),
+    0 0 20px rgba(230, 195, 119, 0.4),
+    inset 0 0 6px rgba(255, 255, 255, 0.9);
+}
+
+.tag small {
+  color: #3f5a4b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #snow {
+    display: none;
+  }
+  body.stage::before {
+    animation: none;
+  }
+}
+
+/* ---- 面板与小组件：奶油纸 + 松绿墨 + 浆果红边 ---- */
+:root {
+  --choco: #22362c;
+  --choco2: #3c5a49;
+  --cream: #fff8ea;
+  --cream2: #f6ead2;
+  --mint: #b3232f;
+  --mint2: #8f1b26;
+  --mintd: #6d131c;
+  --inkc: #22362c;
+}
+
+/* 小卡：照片留出 3:4 画幅，底部一条奶油纸边放名字 */
+.pc-front {
+  background: var(--cream);
+}
+.pc-front .ph {
+  inset: 0 0 26px 0;
+  background-color: var(--cream);
+}
+.pc-front .nm {
+  bottom: 3px;
+  font-size: 25px;
+  color: var(--choco);
+  text-shadow: none;
+}
+.pc-shelf {
+  flex-wrap: wrap;
+}
+.pc-shelf i.empty {
+  background: rgba(230, 195, 119, 0.28);
+  border-color: rgba(179, 35, 47, 0.45);
+}
+
+/* 扭蛋机与胶囊：暖金旋钮、浆果红机盖 */
+.gacha-stage .capsule .top {
+  background: linear-gradient(180deg, #fff8ea, #f0d9ae);
+}
+.gacha-stage .capsule .bot {
+  background: linear-gradient(180deg, #b3232f, #7e1622);
+}

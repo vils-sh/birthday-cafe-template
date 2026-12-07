@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>爱豆同款3D生咖</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7dfcf'/%3E%3Cpath d='M6 13h16v5a8 8 0 0 1-16 0zm16 1h2a3 3 0 0 1 0 6h-3M7 27h16' fill='none' stroke='%235b3a29' stroke-width='2'/%3E%3C/svg%3E" />
+    <title>圣诞咖啡厅</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315302a'/%3E%3Cpolygon points='16,5 24,15 8,15' fill='%23f7efdd'/%3E%3Cpolygon points='16,10 26,21 6,21' fill='%23f7efdd'/%3E%3Cpolygon points='16,15 28,27 4,27' fill='%23f7efdd'/%3E%3Crect x='14' y='27' width='4' height='3' rx='1' fill='%23b3232f'/%3E%3Ccircle cx='16' cy='5' r='1.8' fill='%23e6c377'/%3E%3C/svg%3E" />
     <link rel="preload" href="fonts/princesssofia.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="modulepreload" href="js/app.js" />
     <link rel="stylesheet" href="styles/base.css" />
@@ -14,9 +14,11 @@
     <link rel="stylesheet" href="styles/mobile.css" />
     <link rel="stylesheet" href="styles/wish.css" />
     <link rel="stylesheet" href="styles/station-panels.css" />
+    <link rel="stylesheet" href="styles/christmas.css" />
   </head>
   <body class="stage">
     <canvas id="gl"></canvas>
+    <canvas id="snow" aria-hidden="true"></canvas>
     <div id="tags"></div>
     <div id="title"><span class="glow-title" id="tt"></span><span class="sub" id="tsub"></span></div>
     <div id="intro">
@@ -32,14 +34,14 @@
     <div id="loading" role="status">
       <span class="glow-title"></span>
       <div class="bar"><i id="loadbar"></i></div>
-      <p>正在布置生咖</p>
+      <p>正在布置圣诞咖啡厅</p>
     </div>
     <section id="simple-room" hidden>
-      <h1>爱豆同款3D生咖</h1>
+      <h1>圣诞咖啡厅</h1>
       <p>此设备可直接从这里逛七个站点</p>
       <div id="station-switches"></div>
     </section>
-    <noscript>请在浏览器设置中开启 JavaScript 来逛生咖。</noscript>
+    <noscript>请在浏览器设置中开启 JavaScript 来逛圣诞咖啡厅。</noscript>
     <script src="content.js"></script>
     <script src="src/photos.js"></script>
     <script src="src/guest-data.js"></script>
@@ -47,5 +49,6 @@
     <script src="src/stations.js"></script>
     <script type="module" data-room src="js/app.js"></script>
     <script src="src/entry.js"></script>
+    <script src="src/snow.js"></script>
   </body>
 </html>

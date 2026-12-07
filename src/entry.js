@@ -5,8 +5,8 @@
   const fallback = byId('simple-room');
   const switches = byId('station-switches');
   const title = loading.querySelector('.glow-title');
-  document.title = CONTENT.cafe + ' · ' + CONTENT.name;
-  title.textContent = 'Happy Birthday ' + CONTENT.name;
+  document.title = CONTENT.cafe;
+  title.textContent = 'Merry Christmas';
   fallback.querySelector('h1').textContent = CONTENT.cafe;
   if (document.fonts) {
     document.fonts.load('42px "Princess Sofia"', title.textContent).then(revealTitle, revealTitle);

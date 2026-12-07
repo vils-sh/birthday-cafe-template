@@ -343,10 +343,10 @@ export function banner(p, name, date) {
   g.fillStyle = p.accent;
   g.font = `140px ${SCRIPT}`;
   g.textAlign = 'center';
-  g.fillText(`Happy ${name} Day`, 760, 200, 780);
+  g.fillText(`Merry Christmas ${name}`, 760, 200, 780);
   g.font = `600 34px ${CN}`;
   g.fillStyle = p.accentDeep;
-  g.fillText(`${date}  ·  ${CT().cafe.toUpperCase()}  ·  生日快乐`, 760, 290, 780);
+  g.fillText(`${date}  ·  ${CT().cafe.toUpperCase()}  ·  圣诞快乐`, 760, 290, 780);
   for (let i = 0; i < 40; i++) {
     g.fillStyle = i % 2 ? p.accent : p.aqua;
     g.beginPath();
@@ -375,12 +375,12 @@ export function menuBoard(p, name) {
   g.fillText('Menu', 256, 100);
   g.font = `500 22px ${CN}`;
   g.fillStyle = '#bfeee6';
-  g.fillText(`${name} 生日限定`, 256, 140, 446);
+  g.fillText(`${name} 圣诞限定`, 256, 140, 446);
   const items = [
     [`${name} Latte`, '薄荷拿铁'],
     ['Mint Choco Cream', '薄荷巧克力奶霜'],
     ['Wish Ade', '许愿气泡水'],
-    ['Birthday Cake', '许愿蛋糕 · 每桌一块'],
+    ['Christmas Cake', '圣诞蛋糕 · 每桌一块'],
   ];
   items.forEach(([en, zh], i) => {
     const y = 230 + i * 110;

@@ -32,7 +32,7 @@
     if (ov) return;
     ov = document.createElement('div');
     ov.className = 'ov';
-    ov.innerHTML = `<div class="ov-bg"></div><div class="ov-panel"><header class="ov-header"><button class="ov-close">← 回到生咖</button><div class="ov-kicker"></div></header><canvas class="fx" aria-hidden="true"></canvas><div class="ov-body"></div></div>`;
+    ov.innerHTML = `<div class="ov-bg"></div><div class="ov-panel"><header class="ov-header"><button class="ov-close">← 回到咖啡厅</button><div class="ov-kicker"></div></header><canvas class="fx" aria-hidden="true"></canvas><div class="ov-body"></div></div>`;
     document.body.appendChild(ov);
     panel = ov.querySelector('.ov-panel');
     body = ov.querySelector('.ov-body');
@@ -87,7 +87,7 @@
     c.height = Math.round(panel.clientHeight * dpr);
     const g = c.getContext('2d');
     g.scale(dpr, dpr);
-    const cols = ['#5b3a29', '#a6dccf', '#ffffff', '#d8b9a0', '#5fb3a4'],
+    const cols = ['#22362c', '#b3232f', '#ffffff', '#e6c377', '#7e1622'],
       P = [];
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2,
@@ -158,27 +158,27 @@
     },
     {
       n: '蝴蝶结',
-      svg: `<svg viewBox="0 0 100 100"><defs><pattern id="pd" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#a6dccf"/><circle cx="5" cy="5" r="1.8" fill="#5b3a29"/></pattern></defs><g stroke="#5b3a29" stroke-width="2.4" fill="url(#pd)"><path d="M50 50 C 30 26, 10 30, 12 50 C 14 70, 32 70, 50 50 Z"/><path d="M50 50 C 70 26, 90 30, 88 50 C 86 70, 68 70, 50 50 Z"/><path d="M46 54 L 34 88 L 44 84 L 50 92 L 52 56 Z"/><path d="M54 54 L 66 88 L 56 84 L 50 92 L 48 56 Z"/></g><circle cx="50" cy="50" r="8" fill="#5b3a29"/></svg>`,
+      svg: `<svg viewBox="0 0 100 100"><defs><pattern id="pd" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#b3232f"/><circle cx="5" cy="5" r="1.8" fill="#22362c"/></pattern></defs><g stroke="#22362c" stroke-width="2.4" fill="url(#pd)"><path d="M50 50 C 30 26, 10 30, 12 50 C 14 70, 32 70, 50 50 Z"/><path d="M50 50 C 70 26, 90 30, 88 50 C 86 70, 68 70, 50 50 Z"/><path d="M46 54 L 34 88 L 44 84 L 50 92 L 52 56 Z"/><path d="M54 54 L 66 88 L 56 84 L 50 92 L 48 56 Z"/></g><circle cx="50" cy="50" r="8" fill="#22362c"/></svg>`,
     },
     {
       n: '爱心',
-      svg: `<svg viewBox="0 0 100 100"><path d="M50 86 C 14 62, 6 38, 20 24 C 32 12, 46 18, 50 30 C 54 18, 68 12, 80 24 C 94 38, 86 62, 50 86 Z" fill="#5b3a29"/><path d="M30 30 C 26 34, 26 40, 28 44" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/></svg>`,
+      svg: `<svg viewBox="0 0 100 100"><path d="M50 86 C 14 62, 6 38, 20 24 C 32 12, 46 18, 50 30 C 54 18, 68 12, 80 24 C 94 38, 86 62, 50 86 Z" fill="#22362c"/><path d="M30 30 C 26 34, 26 40, 28 44" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/></svg>`,
     },
     {
       n: '星星',
-      svg: `<svg viewBox="0 0 100 100"><path d="M50 6 L 62 36 L 94 38 L 69 58 L 78 90 L 50 72 L 22 90 L 31 58 L 6 38 L 38 36 Z" fill="#fff6dc" stroke="#5b3a29" stroke-width="4" stroke-linejoin="round"/></svg>`,
+      svg: `<svg viewBox="0 0 100 100"><path d="M50 6 L 62 36 L 94 38 L 69 58 L 78 90 L 50 72 L 22 90 L 31 58 L 6 38 L 38 36 Z" fill="#fff6dc" stroke="#22362c" stroke-width="4" stroke-linejoin="round"/></svg>`,
     },
     {
       n: '皇冠',
-      svg: `<svg viewBox="0 0 100 100"><path d="M12 74 L 8 30 L 32 50 L 50 18 L 68 50 L 92 30 L 88 74 Z" fill="#f2d593" stroke="#a8823f" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="74" width="76" height="10" rx="3" fill="#e5c27a" stroke="#a8823f" stroke-width="3"/><circle cx="50" cy="56" r="6" fill="#8fd4c5"/><circle cx="28" cy="62" r="4.5" fill="#8fd4c5"/><circle cx="72" cy="62" r="4.5" fill="#8fd4c5"/></svg>`,
+      svg: `<svg viewBox="0 0 100 100"><path d="M12 74 L 8 30 L 32 50 L 50 18 L 68 50 L 92 30 L 88 74 Z" fill="#f2d593" stroke="#a8823f" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="74" width="76" height="10" rx="3" fill="#e5c27a" stroke="#a8823f" stroke-width="3"/><circle cx="50" cy="56" r="6" fill="#8f1b26"/><circle cx="28" cy="62" r="4.5" fill="#8f1b26"/><circle cx="72" cy="62" r="4.5" fill="#8f1b26"/></svg>`,
     },
     {
       n: '蛋糕',
-      svg: `<svg viewBox="0 0 100 100"><path d="M14 46 L 86 34 L 86 82 L 14 86 Z" fill="#eef8f3" stroke="#5b3a29" stroke-width="3"/><path d="M14 46 L 86 34 L 86 46 C 80 54, 76 44, 70 52 C 64 60, 60 46, 52 54 C 44 62, 40 50, 32 58 C 26 64, 20 52, 14 58 Z" fill="#5b3a29"/><circle cx="62" cy="30" r="7" fill="#3b2418"/><path d="M66 24 C 70 16, 76 18, 74 22" stroke="#4f9a6a" stroke-width="3" fill="none"/></svg>`,
+      svg: `<svg viewBox="0 0 100 100"><path d="M14 46 L 86 34 L 86 82 L 14 86 Z" fill="#eef8f3" stroke="#22362c" stroke-width="3"/><path d="M14 46 L 86 34 L 86 46 C 80 54, 76 44, 70 52 C 64 60, 60 46, 52 54 C 44 62, 40 50, 32 58 C 26 64, 20 52, 14 58 Z" fill="#22362c"/><circle cx="62" cy="30" r="7" fill="#3b2418"/><path d="M66 24 C 70 16, 76 18, 74 22" stroke="#4f9a6a" stroke-width="3" fill="none"/></svg>`,
     },
     {
       n: '闪光',
-      svg: `<svg viewBox="0 0 100 100"><g fill="#fff8e6" stroke="#d9b36a" stroke-width="2"><path d="M30 10 C 33 28, 36 31, 52 34 C 36 37, 33 40, 30 58 C 27 40, 24 37, 8 34 C 24 31, 27 28, 30 10 Z"/><path d="M72 44 C 74 56, 76 58, 88 60 C 76 62, 74 64, 72 76 C 70 64, 68 62, 56 60 C 68 58, 70 56, 72 44 Z"/></g><circle cx="78" cy="22" r="5" fill="#a6dccf"/></svg>`,
+      svg: `<svg viewBox="0 0 100 100"><g fill="#fff8e6" stroke="#d9b36a" stroke-width="2"><path d="M30 10 C 33 28, 36 31, 52 34 C 36 37, 33 40, 30 58 C 27 40, 24 37, 8 34 C 24 31, 27 28, 30 10 Z"/><path d="M72 44 C 74 56, 76 58, 88 60 C 76 62, 74 64, 72 76 C 70 64, 68 62, 56 60 C 68 58, 70 56, 72 44 Z"/></g><circle cx="78" cy="22" r="5" fill="#b3232f"/></svg>`,
     },
   ];
   const svgImage = (svg) => {
@@ -684,7 +684,7 @@
         g.restore();
       }
       g.font = '54px "Princess Sofia", cursive';
-      g.fillStyle = '#5b3a29';
+      g.fillStyle = '#22362c';
       g.textAlign = 'center';
       g.fillText(C.angel.caption, W / 2, H - 58);
       return c;
@@ -745,7 +745,7 @@
       stopBurst,
       sleeveTimer;
     el.innerHTML = `
-      <p class="st-line">生咖特典 · 拆一张小卡</p>
+      <p class="st-line">圣诞特典 · 拆一张小卡</p>
       <div class="pc-zone" id="zone"></div>
       <small class="st-sub" id="cs">点一下卡套，撕开</small>
       <div class="pc-shelf" id="shelf">${CARDS.map(() => '<i class="empty"></i>').join('')}</div>
@@ -757,13 +757,14 @@
     const coarse = matchMedia('(pointer: coarse)').matches;
     function deal() {
       const c = CARDS[idx],
-        bg = Photos.css(c.photo, 200, 292);
+        fit = (C.photos[c.photo] && C.photos[c.photo].fit) || 'cover',
+        bg = Photos.css(c.photo, 200, 292, fit);
       zone.innerHTML = `
         <div class="pc" id="pc" role="button" tabindex="-1" aria-label="翻转小卡" aria-pressed="false"><div class="pc-tilt"><div class="pc-inner">
           <div class="pc-face pc-front"><div class="ph"></div><span class="no">No.${escapeText(c.no)}</span><span class="nm">${escapeText(NAME)}</span><div class="holo"></div></div>
           <div class="pc-face pc-back"><div class="script">${escapeText(C.cafe)}</div><p>${escapeText(c.text)}</p></div>
         </div></div></div>
-        <button class="sleeve" id="sl" aria-label="撕开第 ${idx + 1} 张小卡的卡套"><span class="tear"></span><span class="lbl"><span class="big-script">${escapeText(NAME)}</span><span class="sleeve-no">birthday benefit · No.${escapeText(c.no)}</span></span></button>`;
+        <button class="sleeve" id="sl" aria-label="撕开第 ${idx + 1} 张小卡的卡套"><span class="tear"></span><span class="lbl"><span class="big-script">${escapeText(NAME)}</span><span class="sleeve-no">christmas benefit · No.${escapeText(c.no)}</span></span></button>`;
       const pc = $(zone, '#pc'),
         sl = $(zone, '#sl'),
         inner = $(pc, '.pc-inner');
@@ -872,7 +873,7 @@
   // dream · turn the gacha, open the capsule, scratch the wish coupon
   // =================================================================
   const GACHA = `<svg viewBox="0 0 240 300">
-    <circle cx="120" cy="92" r="86" fill="rgba(230,250,245,.65)" stroke="#5b3a29" stroke-width="4"/>
+    <circle cx="120" cy="92" r="86" fill="rgba(255,240,214,.6)" stroke="#22362c" stroke-width="4"/>
     <g class="dome-caps">${[
       [70, 120],
       [100, 136],
@@ -887,15 +888,15 @@
     ]
       .map(
         ([x, y], i) =>
-          `<g><circle cx="${x}" cy="${y}" r="17" fill="${['#5b3a29', '#a6dccf', '#d8b9a0', '#fbf6ee', '#5fb3a4'][i % 5]}"/><path d="M${x - 17} ${y} a17 17 0 0 0 34 0 Z" fill="#fff" opacity=".75"/><circle cx="${x - 6}" cy="${y - 7}" r="4" fill="#fff" opacity=".6"/></g>`,
+          `<g><circle cx="${x}" cy="${y}" r="17" fill="${['#22362c', '#b3232f', '#e6c377', '#fff8ea', '#7e1622'][i % 5]}"/><path d="M${x - 17} ${y} a17 17 0 0 0 34 0 Z" fill="#fff" opacity=".75"/><circle cx="${x - 6}" cy="${y - 7}" r="4" fill="#fff" opacity=".6"/></g>`,
       )
       .join('')}</g>
     <ellipse cx="96" cy="44" rx="34" ry="14" fill="#fff" opacity=".45" transform="rotate(-25 96 44)"/>
-    <rect x="34" y="170" width="172" height="124" rx="18" fill="#5b3a29"/><rect x="50" y="184" width="140" height="58" rx="10" fill="#fbf6ee"/>
-    <text x="120" y="222" text-anchor="middle" font-family="Princess Sofia, cursive" font-size="28" fill="#5b3a29">lucky dream</text>
-    <rect x="94" y="252" width="52" height="34" rx="8" fill="#2a1f1a"/><rect x="96" y="254" width="48" height="10" rx="4" fill="#a6dccf"/>
-    <g class="knob"><circle cx="180" cy="266" r="20" fill="#a6dccf" stroke="#fbf6ee" stroke-width="4"/><rect x="164" y="262" width="32" height="8" rx="4" fill="#fbf6ee"/></g>
-    <rect x="30" y="164" width="180" height="12" rx="6" fill="#7a5442"/></svg>`;
+    <rect x="34" y="170" width="172" height="124" rx="18" fill="#22362c"/><rect x="50" y="184" width="140" height="58" rx="10" fill="#fff8ea"/>
+    <text x="120" y="222" text-anchor="middle" font-family="Princess Sofia, cursive" font-size="28" fill="#22362c">lucky dream</text>
+    <rect x="94" y="252" width="52" height="34" rx="8" fill="#132a22"/><rect x="96" y="254" width="48" height="10" rx="4" fill="#b3232f"/>
+    <g class="knob"><circle cx="180" cy="266" r="20" fill="#b3232f" stroke="#fff8ea" stroke-width="4"/><rect x="164" y="262" width="32" height="8" rx="4" fill="#fff8ea"/></g>
+    <rect x="30" y="164" width="180" height="12" rx="6" fill="#3c5a49"/></svg>`;
   BUILD.dream = (el) => {
     const CP = C.coupons;
     let ci = 0,
@@ -979,7 +980,7 @@
           g.fill();
         }
       }
-      g.fillStyle = '#5b3a29';
+      g.fillStyle = '#22362c';
       g.font = '500 14px ' + getComputedStyle(cv).getPropertyValue('--cn');
       g.textAlign = 'center';
       g.fillText('刮开这里', width / 2, height / 2 + 4);
@@ -1092,9 +1093,9 @@
   // =================================================================
   // film · pull the roll out of the canister, one memory per frame
   // =================================================================
-  const CANISTER = `<svg viewBox="0 0 92 150"><rect x="30" y="2" width="32" height="14" rx="3" fill="#7a5442"/><rect x="8" y="14" width="76" height="122" rx="12" fill="#a6dccf" stroke="#5b3a29" stroke-width="3"/>
-    <rect x="8" y="40" width="76" height="70" fill="#5b3a29"/><text x="46" y="70" text-anchor="middle" font-family="Princess Sofia, cursive" font-size="22" fill="#fbf6ee">${escapeText(NAME)}</text><text x="46" y="94" text-anchor="middle" font-family="Georgia" font-size="13" fill="#a6dccf">200 · 36</text>
-    <rect x="8" y="132" width="76" height="12" rx="4" fill="#7a5442"/><rect x="80" y="58" width="12" height="40" rx="3" fill="#2a2422"/></svg>`;
+  const CANISTER = `<svg viewBox="0 0 92 150"><rect x="30" y="2" width="32" height="14" rx="3" fill="#3c5a49"/><rect x="8" y="14" width="76" height="122" rx="12" fill="#b3232f" stroke="#22362c" stroke-width="3"/>
+    <rect x="8" y="40" width="76" height="70" fill="#22362c"/><text x="46" y="70" text-anchor="middle" font-family="Princess Sofia, cursive" font-size="22" fill="#fff8ea">${escapeText(NAME)}</text><text x="46" y="94" text-anchor="middle" font-family="Georgia" font-size="13" fill="#b3232f">200 · 36</text>
+    <rect x="8" y="132" width="76" height="12" rx="4" fill="#3c5a49"/><rect x="80" y="58" width="12" height="40" rx="3" fill="#2a2422"/></svg>`;
   BUILD.film = (el) => {
     const F = C.film.frames,
       FW = 166,
@@ -1325,14 +1326,14 @@
         }, 1400),
       );
       const ps = [...paper.querySelectorAll('p')];
-      ps.forEach((p, i) => timers.push(setTimeout(() => p.classList.add('on'), 2300 + i * 1500)));
+      ps.forEach((p, i) => timers.push(setTimeout(() => p.classList.add('on'), 1800 + i * 900)));
       timers.push(
         setTimeout(
           () => {
             $(paper, '.sign').classList.add('on');
-            la.appendChild(btn('点亮整间生咖', () => close(true)));
+            la.appendChild(btn('点亮整间咖啡厅', () => close(true)));
           },
-          2300 + ps.length * 1500,
+          1800 + ps.length * 900 + 400,
         ),
       );
     };
@@ -1354,7 +1355,7 @@
       )
       .join('');
     const pearls = (n) => Array.from({ length: n }, (_, i) => i);
-    return `<svg viewBox="0 0 300 300" aria-label="生日蛋糕">
+    return `<svg viewBox="0 0 300 300" aria-label="圣诞蛋糕">
       <defs>
         <linearGradient id="tier" x1="0" x2="1"><stop offset="0" stop-color="#e3f1ee"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#d8ebe7"/></linearGradient>
         <linearGradient id="cdl" x1="0" x2="1"><stop offset="0" stop-color="#bff3f6"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#9fe3ea"/></linearGradient>

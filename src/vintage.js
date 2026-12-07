@@ -216,7 +216,7 @@ export function turntable(p, parent, x, y, z, ry = 0) {
   rg.fillStyle = p.soft2;
   rg.font = `20px ${T.SCRIPT}`;
   rg.textAlign = 'center';
-  rg.fillText('birthday', 128, 124);
+  rg.fillText('xmas', 128, 124);
   rg.font = '10px Georgia';
   rg.fillText('SIDE A · 33⅓', 128, 142);
   const rec = mesh(
@@ -300,7 +300,7 @@ export function turntable(p, parent, x, y, z, ry = 0) {
 }
 
 // ---------------------------------------------------------------- cassette
-export function cassette(p, parent, x, y, z, rx = 0, ry = 0, label = 'HAPPY BIRTHDAY') {
+export function cassette(p, parent, x, y, z, rx = 0, ry = 0, label = 'MERRY CHRISTMAS') {
   const g = group(parent, x, y, z, ry);
   g.rotation.order = 'YXZ';
   g.rotation.x = rx; // heading first, then tilt

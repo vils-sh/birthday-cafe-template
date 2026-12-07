@@ -100,13 +100,13 @@
     return c;
   }
 
-  // CSS background for 2D stations
-  function css(slot, w = 300, h = 380) {
+  // CSS background for 2D stations; fit=contain keeps 1:1 photos uncropped.
+  function css(slot, w = 300, h = 380, fit = 'cover') {
     if (imgs[slot]) {
       const src = C.photos[slot].src;
-      return 'url(' + JSON.stringify(src) + ') center/cover no-repeat';
+      return 'url(' + JSON.stringify(src) + ') center/' + fit + ' no-repeat';
     }
-    return `url(${canvas(slot, w, h).toDataURL()}) center/cover`;
+    return `url(${canvas(slot, w, h).toDataURL()}) center/${fit} no-repeat`;
   }
 
   window.Photos = { load, canvas, draw, css, has: (s) => !!imgs[s] };

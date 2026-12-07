@@ -895,7 +895,7 @@ async function startRoom() {
     layoutTags(mobile || innerWidth < 640, focus);
   }
   // ---------------------------------------------------------------- start
-  $('tt').textContent = `Happy Birthday ${NAME}`;
+  $('tt').textContent = 'Merry Christmas';
   $('tsub').textContent = `${C.cafe} · open today only`;
   $('ik').textContent = `today only · ${C.cafe}`;
   // Only the cake, its light and the shell are needed for the first interaction.
@@ -908,7 +908,7 @@ async function startRoom() {
   }
   const roomReady = furnishRoom();
   afterBlow = async () => {
-    if (!roomIsReady) sub.textContent = '正在点亮生咖里的小角落…';
+    if (!roomIsReady) sub.textContent = '正在点亮咖啡厅里的小角落…';
     try {
       await roomReady;
     } catch (_) {

@@ -523,7 +523,7 @@ export function photoZone(p, root, name) {
   g.add(arch);
   // neon sign
   const nm = basic(0xffffff, {
-    map: T.neon(`Happy ${name} Day`, p.neon),
+    map: T.neon('Merry Christmas', p.neon),
     transparent: true,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
@@ -645,8 +645,8 @@ export function photoZone(p, root, name) {
   lgx.font = `700 64px "Arial Black", Arial, sans-serif`;
   lgx.textAlign = 'center';
   [
-    ['HAPPY', '#1c1c1c'],
-    ['B  DAY', p.accent],
+    ['MERRY', '#1c1c1c'],
+    ['C  MAS', p.accent],
     [name.toUpperCase(), '#1c1c1c'],
   ].forEach(([t, c], i) => {
     lgx.fillStyle = c;
@@ -1015,7 +1015,7 @@ export function benefitsZone(p, root, name) {
     .add(
       mesh(
         new THREE.PlaneGeometry(0.26, 0.15),
-        std(0xffffff, { map: T.boardSign(p, 'benefit', '生咖特典 · 一人一份') }),
+        std(0xffffff, { map: T.boardSign(p, 'benefit', '圣诞特典 · 一人一份') }),
         0,
         0.1,
         0,
@@ -1323,7 +1323,7 @@ export function guestZone(p, root) {
     }
     pg.fillStyle = 'rgba(80,90,100,.7)';
     pg.font = `20px ${T.SCRIPT}`;
-    pg.fillText(s < 0 ? 'Happy birthday!' : 'love you ♡', 12, 48);
+    pg.fillText(s < 0 ? 'Merry Christmas!' : 'love you ♡', 12, 48);
     const pgm = mesh(rbox(0.15, 0.012, 0.21, 0.003), std(0xffffff, { map: tex(pc) }), s * 0.078, 0.008, 0);
     pgm.rotation.z = s * 0.06;
     book.add(pgm);
@@ -1565,7 +1565,7 @@ export function decor(p, root, name) {
     VT.trunk(p, vc, 0, 0, 0, 0.62, 0.3, 0.4);
     VT.trunk(p, vc, 0.02, 0.3, 0.01, 0.52, 0.25, 0.36, 0.06);
     out.turntable = VT.turntable(p, vc, 0.0, 0.55, 0.02, -0.04);
-    VT.cassette(p, vc, -0.2, 0.034, 0.27, -1.2, 0.2, 'HAPPY BIRTHDAY');
+    VT.cassette(p, vc, -0.2, 0.034, 0.27, -1.2, 0.2, 'MERRY CHRISTMAS');
     VT.cassette(p, vc, 0.12, 0.007, 0.33, -Math.PI / 2, -0.5, `FOR ${name.toUpperCase()} ♡`);
     vc.add(contactShadow(0.9, 0.7, 0.35, 0, 0.05));
     place('potted_plant_04', root, { x: -X0 - 0.3, y: 0, z: 2.3, s: 1.3, sit: true });

@@ -323,8 +323,8 @@ export function buildRoom(root, p) {
   });
   room.add(bulbIM);
 
-  // ---------- pennant garland: HAPPY BIRTHDAY ----------
-  const word = 'HAPPY BIRTHDAY';
+  // ---------- pennant garland: MERRY CHRISTMAS ----------
+  const word = 'MERRY CHRISTMAS';
   const flags = new THREE.Group();
   room.add(flags);
   const cols = [
