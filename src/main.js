@@ -163,10 +163,12 @@ async function startRoom() {
     await Promise.all([
       loadModels((f) => {
         if (skipIntro) loadBar.style.width = 55 + 30 * f + '%';
+        else if (sub) sub.textContent = '正在搬家具… ' + Math.round(f * 100) + '%';
       }),
       window.Photos.load().then(() => Z.windowPortrait(pal, root)),
       lettering,
     ]);
+    if (!skipIntro && sub) sub.textContent = '正在摆放家具…';
     zones.angel = Z.photoZone(pal, furnishings, NAME);
     zones.card = Z.benefitsZone(pal, furnishings, NAME);
     await nextPaint();
@@ -177,26 +179,32 @@ async function startRoom() {
     await nextPaint();
     deco = Z.decor(pal, furnishings, NAME);
     for (const [id, zone] of Object.entries(zones)) zone.group.userData.label = id;
-    if (mobile) {
-      const moving = [
-        ...deco.floaters.map((f) => f.o),
-        ...zones.angel.hearts.map((h) => h.h),
-        zones.angel.booth.group,
-        zones.dream.knob,
-        deco.turntable && deco.turntable.record,
-        deco.wallClock && deco.wallClock.group,
-        zones.love.alarm && zones.love.alarm.group,
-      ];
-      for (const key of ['angel', 'card', 'dream', 'film', 'echo', 'love']) {
-        optimizeStaticGroup(zones[key].group, moving);
-        await nextPaint();
-      }
-      optimizeStaticGroup(furnishings, moving.concat(Object.values(zones).map((z) => z.group)));
-    }
     buildCord();
     loadPolaroids();
     roomIsReady = true;
     resize();
+    // Merging static meshes is CPU-heavy on phones; do it after the room is
+    // already visible so the intro does not sit on a blank screen.
+    if (mobile) setTimeout(optimizeZones, 1200);
+  }
+
+  // Deferred on mobile: batch static meshes into fewer draw calls.
+  async function optimizeZones() {
+    if (!deco) return;
+    const moving = [
+      ...deco.floaters.map((f) => f.o),
+      ...zones.angel.hearts.map((h) => h.h),
+      zones.angel.booth.group,
+      zones.dream.knob,
+      deco.turntable && deco.turntable.record,
+      deco.wallClock && deco.wallClock.group,
+      zones.love.alarm && zones.love.alarm.group,
+    ];
+    for (const key of ['angel', 'card', 'dream', 'film', 'echo', 'love']) {
+      optimizeStaticGroup(zones[key].group, moving);
+      await nextPaint();
+    }
+    optimizeStaticGroup(furnishings, moving.concat(Object.values(zones).map((z) => z.group)));
   }
 
   // ---------------------------------------------------------------- polaroid wall

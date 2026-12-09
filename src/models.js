@@ -16,11 +16,18 @@ const NAMES = [
   'side_table_01',
 ];
 const cache = {};
+let loading = null;
+let done = 0;
+const listeners = new Set();
 
-export async function loadModels(onProgress) {
+export function loadModels(onProgress) {
+  if (onProgress) {
+    listeners.add(onProgress);
+    if (loading) onProgress(done / NAMES.length);
+  }
+  if (loading) return loading;
   const loader = new GLTFLoader();
-  let done = 0;
-  await Promise.all(
+  loading = Promise.all(
     NAMES.map((n) =>
       loader
         .loadAsync(`glb/${n}.glb`)
@@ -32,14 +39,19 @@ export async function loadModels(onProgress) {
               o.receiveShadow = true;
             }
           });
-          onProgress && onProgress(++done / NAMES.length);
+          done += 1;
+          for (const fn of listeners) fn(done / NAMES.length);
         })
         .catch((e) => {
           console.warn('model failed', n, e);
-          onProgress && onProgress(++done / NAMES.length);
+          done += 1;
+          for (const fn of listeners) fn(done / NAMES.length);
         }),
     ),
-  );
+  ).then(() => {
+    listeners.clear();
+  });
+  return loading;
 }
 
 // clone a model into parent; returns the clone (or an empty group if it failed)
