@@ -117,3 +117,8 @@ body.stage::before {
 .gacha-stage .capsule .bot {
   background: linear-gradient(180deg, #b3232f, #7e1622);
 }
+/* 主屏幕（standalone）打开时用可视区域高度，避免 iOS 工具栏伸缩造成的白边 */
+html,
+body.stage {
+  height: 100dvh;
+}
